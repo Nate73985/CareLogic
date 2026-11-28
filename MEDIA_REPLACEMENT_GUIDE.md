@@ -44,3 +44,5 @@ Use a reasonably compressed 1080p MP4. Very large video files should use a clien
 Initial images use the regular Unsplash image CDN. Their photo IDs are recorded directly in the configuration; the license is https://unsplash.com/license. No Judah images or CareLogic legacy photographs were copied. Confirm subject/model releases and appropriateness for healthcare marketing before public launch; a stock license alone does not establish endorsement by identifiable subjects. Replace any unsuitable image. Local fallback artwork was created for this project.
 
 
+
+Current video: the client-supplied CareLogic Video.mp4 has been converted from HEVC to an H.264/AAC web rendition with fast-start metadata, retaining its full duration and 1920 x 1080 frame size. The original in Downloads is unchanged. The configured poster is a frame extracted from that video at two seconds, stored as public/images/video-poster.jpg. Captions remain optional and unconfigured until supplied.

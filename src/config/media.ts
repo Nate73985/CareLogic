@@ -13,7 +13,7 @@ const mediaConfig = {
     'physical-therapy': { src: stock('photo-1571019613454-1cb2f99b2d8b'), alt: 'Guided movement and physical exercise', stock: true },
     'staffing-solution': { src: stock('photo-1559839734-2b71ea197ec2'), alt: 'A healthcare professional in a clinical setting', stock: true },
   },
-  video: { src: '', poster: { src: stock('photo-1576765608535-5f04d1e3f289'), alt: 'Illustrative scene of compassionate support', stock: true }, captions: '', captionLanguage: 'en' },
+  video: { src: '/videos/carelogic-introduction.mp4', poster: { src: '/images/video-poster.jpg', alt: 'Preview frame from the CareLogic organization introduction video', stock: false }, captions: '', captionLanguage: 'en' },
   fallback: { src: '/images/media-fallback.svg', alt: 'CareLogic — compassionate care at home' },
 } satisfies { logo: {src: string; alt: string; width: number; height: number}; hero: MediaImage; about: MediaImage; services: Record<string, MediaImage>; video: {src: string; poster: MediaImage; captions: string; captionLanguage: string}; fallback: MediaImage };
 // Next Link handles basePath automatically; public media paths need this prefix.

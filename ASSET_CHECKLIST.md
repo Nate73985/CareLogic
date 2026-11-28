@@ -2,7 +2,9 @@
 
 - [x] Client supplied the original CareLogic logo (IMG_3595.PNG); installed unchanged as public/images/carelogic-logo.png and active in the shared header and footer.
 - [ ] Authorized hero, mission/about, and six service photographs; current photos are labeled illustrative stock.
-- [ ] Authorized introduction MP4, poster, and WebVTT captions; current play button shows coming-soon dialog.
+- [x] Client supplied CareLogic Video.mp4; a browser-compatible H.264/AAC web copy is installed at public/videos/carelogic-introduction.mp4 and connected to the homepage player. The original remains untouched in Downloads.
+- [x] Video poster extracted from the supplied organization's video at public/images/video-poster.jpg.
+- [ ] Authorized WebVTT captions.
 - [ ] Confirm provisional contact details before public launch: (617) 336-3144 and 150 Grossman Drive, Suite 203, Braintree, MA 02184. Client supplied these for website use; stored in `src/config/site.ts` and used by the contact page and Google Maps embed. Service area still needs confirmation.
 - [ ] Verify service scope, eligibility, availability, and insurance wording with the business.
 - [ ] Confirm destination inbox `info@carelogichealth.com` and verified sending domain.
