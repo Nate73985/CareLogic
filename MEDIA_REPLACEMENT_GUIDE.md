@@ -27,7 +27,7 @@ Aim for image files under 400 KB where practical. Do not stretch images or add t
 
 ## Original company logo
 
-The temporary teal/navy text wordmark appears while `media.logo.src` is empty. It includes “Compassion in Every Touch.” Place the authorized original at `public/images/carelogic-logo.png`, then set `logo.src` to `/images/carelogic-logo.png`. Set `logo.width` and `logo.height` to the image's actual aspect ratio, and revise its alt text if necessary. The shared header/footer logo automatically switches to the image and preserves its proportions. A transparent image is preferred. Remove the temporary-wordmark footer disclosure when the authentic logo is active.
+The client-supplied logo is active at `public/images/carelogic-logo.png` (1999 × 502 pixels), configured centrally in `media.logo`. Its original artwork and proportions are preserved. To replace it again, update that file and its dimensions in the configuration. The temporary teal/navy text wordmark is available only when `media.logo.src` is empty. It includes “Compassion in Every Touch.” Place the authorized original at `public/images/carelogic-logo.png`, then set `logo.src` to `/images/carelogic-logo.png`. Set `logo.width` and `logo.height` to the image's actual aspect ratio, and revise its alt text if necessary. The shared header/footer logo automatically switches to the image and preserves its proportions. A transparent image is preferred. Remove the temporary-wordmark footer disclosure when the authentic logo is active.
 
 ## Homepage MP4
 
@@ -42,4 +42,5 @@ Use a reasonably compressed 1080p MP4. Very large video files should use a clien
 ## Initial photo sources and rights
 
 Initial images use the regular Unsplash image CDN. Their photo IDs are recorded directly in the configuration; the license is https://unsplash.com/license. No Judah images or CareLogic legacy photographs were copied. Confirm subject/model releases and appropriateness for healthcare marketing before public launch; a stock license alone does not establish endorsement by identifiable subjects. Replace any unsuitable image. Local fallback artwork was created for this project.
+
 

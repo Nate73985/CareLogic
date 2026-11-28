@@ -2,7 +2,7 @@
 const stock = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=85`;
 export type MediaImage = { src: string; alt: string; position?: string; stock?: boolean };
 const mediaConfig = {
-  logo: { src: '', alt: 'CareLogic Health Services, LLC — Compassion in Every Touch.', width: 260, height: 76 },
+  logo: { src: '/images/carelogic-logo.png', alt: 'CareLogic Health Services, LLC — Compassion in Every Touch.', width: 1999, height: 502 },
   hero: { src: stock('photo-1576765608535-5f04d1e3f289'), alt: 'Care professional offering attentive support to an older adult', position: 'center', stock: true },
   about: { src: stock('photo-1584515933487-779824d29309'), alt: 'Healthcare professional listening with care', stock: true },
   services: {
@@ -23,3 +23,4 @@ function withBasePath<T>(value:T):T {
   return value;
 }
 export const media = withBasePath(mediaConfig);
+

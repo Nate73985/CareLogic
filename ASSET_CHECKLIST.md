@@ -1,6 +1,6 @@
 # Client asset and launch checklist
 
-- [ ] Original CareLogic logo with usage authorization; temporary text wordmark currently active.
+- [x] Client supplied the original CareLogic logo (IMG_3595.PNG); installed unchanged as public/images/carelogic-logo.png and active in the shared header and footer.
 - [ ] Authorized hero, mission/about, and six service photographs; current photos are labeled illustrative stock.
 - [ ] Authorized introduction MP4, poster, and WebVTT captions; current play button shows coming-soon dialog.
 - [ ] Confirm provisional contact details before public launch: (617) 336-3144 and 150 Grossman Drive, Suite 203, Braintree, MA 02184. Client supplied these for website use; stored in `src/config/site.ts` and used by the contact page and Google Maps embed. Service area still needs confirmation.
@@ -16,4 +16,5 @@
 - [ ] Explicit approval before any publishing, remote push, domain connection, or DNS modification.
 
 Legacy website retrieval timed out during development; no original assets were recovered. The supplied brief is the content source. No founding year, biographies, accreditation, awards, statistics, or patient reviews were invented.
+
 
