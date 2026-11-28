@@ -2,9 +2,9 @@
 
 Next.js 16, React, TypeScript and Tailwind website. Current public hosting is GitHub Pages: https://nate73985.github.io/CareLogic/.
 
-## Employment application update — not deployed
+## Employment application update
 
-The review branch feat/email-employment-application contains a five-step employment application, a separate Cloudflare email-only endpoint, and the supplied homepage image. The owner explicitly requires approval before deployment. Do not push these changes to main: that branch automatically publishes the website.
+The review branch feat/email-employment-application contains a five-step employment application, a separate Cloudflare email-only endpoint, and the supplied homepage image. The owner approved merging and publishing the frontend changes. The separate application backend remains unconfigured and undeployed; final submission stays disabled until its approved setup and real email verification are complete.
 
 See EMPLOYMENT_APPLICATION.md for the complete architecture, provider setup, environment variables, privacy/retention notes, limits, local tests, and real inbox verification checklist.
 

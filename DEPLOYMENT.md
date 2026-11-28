@@ -2,7 +2,7 @@
 
 The live frontend is a static Next.js export on GitHub Pages. The new employment application uses a separately hosted Cloudflare Worker with Resend delivery. GitHub Pages does not execute backend code.
 
-**The application update is local and undeployed. Obtain owner approval before any Worker deployment or push to main.** The existing .github/workflows/pages.yml automatically publishes pushes to main.
+**The owner approved merging and publishing the frontend update. The separate Worker remains undeployed and live email delivery unverified.** The existing .github/workflows/pages.yml automatically publishes pushes to main. Backend activation still requires approved provider configuration and real inbox testing.
 
 Follow EMPLOYMENT_APPLICATION.md for the authoritative implementation, configuration, sending-domain verification, privacy and retention review, and synthetic live-delivery checklist. There is no applicant database, object store, or recruitment dashboard. Old Supabase/Upstash deployment instructions are superseded.
 

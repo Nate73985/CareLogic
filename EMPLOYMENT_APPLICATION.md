@@ -1,6 +1,6 @@
 # Email-only employment application
 
-**Status: implemented for local review; not deployed. Do not push these changes to `main` or deploy the Worker without the owner's approval.** The existing Pages workflow deploys automatically on a push to `main`.
+**Status: frontend publication approved by the owner. The separate Worker and live email delivery remain unconfigured and unverified.** The Pages workflow publishes pushes to `main`. Backend deployment and activation require approved provider configuration and real inbox verification.
 
 ## Architecture and source application
 
