@@ -25,4 +25,4 @@ for(const [from,to] of Object.entries({'transportation':'services','services/tra
  const href=`/CareLogic/${to}/`;
  writeFileSync(resolve(folder,'index.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Page moved | CareLogic</title><meta http-equiv="refresh" content="0;url=${href}"><link rel="canonical" href="https://nate73985.github.io${href}"></head><body><p>This page has moved. <a href="${href}">Continue to CareLogic</a>.</p></body></html>`);
 }
-console.log('GitHub Pages export ready in out/. Server endpoints are excluded; careers uses direct contact.');
+console.log('GitHub Pages export ready in out/. Server endpoints are excluded; careers uses its separately configured email-only endpoint.');

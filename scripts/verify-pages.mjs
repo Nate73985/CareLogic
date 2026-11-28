@@ -8,7 +8,8 @@ for(const route of routes){const html=readFileSync(join(root,route,'index.html')
  const local=join(root,decodeURIComponent(path.slice('/CareLogic/'.length)));
  assert.ok(existsSync(local)||existsSync(join(local,'index.html')),`Missing local resource: ${path}`);
 }}
-const careers=readFileSync(join(root,'careers/index.html'),'utf8');assert.ok(!careers.includes('<form'),'Static careers form must be disabled');
+const careers=readFileSync(join(root,'careers/index.html'),'utf8');assert.ok(careers.includes('Application progress')||careers.includes('application-progress'),'Five-step application must render on Pages');assert.ok(careers.includes('<form'),'Static careers application must render');
+assert.match(careers,/<form[^>]*method="post"/,'Application must not fall back to GET queries containing personal data');
 assert.ok(!existsSync(join(root,'api')),'No server endpoints in static export');
 assert.ok(existsSync(join(root,'.nojekyll')));
 assert.match(readFileSync(join(root,'sitemap.xml'),'utf8'),/https:\/\/nate73985.github.io\/CareLogic/);

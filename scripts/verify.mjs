@@ -6,8 +6,5 @@ for(const path of routes){const r=await fetch(base+path);assert.equal(r.status,2
 for(const path of ['/transportation','/about-us','/contact-us']){const r=await fetch(base+path,{redirect:'manual'});assert.ok([301,308].includes(r.status),path);assert.ok(r.headers.get('location'))}
 assert.equal((await fetch(base+'/not-a-page')).status,404);
 assert.equal((await fetch(`${base}/api/contact`,{method:'POST'})).status,410);
-for(const kind of ['careers']){
- const wrong=await fetch(`${base}/api/${kind}`,{method:'POST',headers:{origin:'https://other.example'}});assert.equal(wrong.status,403);
- const unconfigured=await fetch(`${base}/api/${kind}`,{method:'POST',headers:{origin:'https://carelogichealth.com'}});assert.equal(unconfigured.status,503);assert.match((await unconfigured.json()).message,/not been sent/);
-}
-console.log(`PASS: ${routes.length} routes, redirects, 404, headers, origin rejection, and honest unconfigured-form responses.`);
+assert.equal((await fetch(base+'/api/careers',{method:'POST'})).status,410);
+console.log(`PASS: ${routes.length} routes, redirects, 404, headers, retired contact and legacy career endpoints.`);

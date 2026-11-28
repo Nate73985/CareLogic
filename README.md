@@ -1,55 +1,49 @@
 # CareLogic Health
 
-Next.js App Router + TypeScript + Tailwind CSS, Lucide icons, and reduced-motion-aware Framer Motion. All twelve requested pages are included. Source repository: https://github.com/Nate73985/CareLogic (public). GitHub Pages deployment is configured; see `GITHUB_PAGES.md`.
+Next.js 16, React, TypeScript and Tailwind website. Current public hosting is GitHub Pages: https://nate73985.github.io/CareLogic/.
 
-## Run locally
+## Employment application update — not deployed
 
-Requires Node.js 20.9+ and pnpm 10+ (or npm).
+The review branch feat/email-employment-application contains a five-step employment application, a separate Cloudflare email-only endpoint, and the supplied homepage image. The owner explicitly requires approval before deployment. Do not push these changes to main: that branch automatically publishes the website.
+
+See EMPLOYMENT_APPLICATION.md for the complete architecture, provider setup, environment variables, privacy/retention notes, limits, local tests, and real inbox verification checklist.
+
+Applications are generated as PDFs in memory and emailed with resumes to info@carelogichealth.com. No applicant database, dashboard, permanent file storage, or public resume URL is used. The old Supabase/Upstash flow was removed; the retired /api/careers endpoint returns 410. Live email delivery has not been tested with real credentials.
+
+## Local setup
+
+Requires Node.js 22+ (Node 24 used here) and pnpm 11.25.0.
 
 ```powershell
 cd C:\Users\natha\Desktop\CareLogic\CareLogicHealth
-pnpm install
+pnpm install --frozen-lockfile
+# Copy only if .env.local does not already exist:
 Copy-Item .env.example .env.local
 pnpm dev
 ```
 
-Open http://127.0.0.1:3000. Without external credentials forms return an honest unavailable state; they never simulate success. In this desktop session pnpm is bundled at `C:\Users\natha\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin\fallback\pnpm.cmd`. Invoke that full path with PowerShell `&` if pnpm is absent from PATH. Installation in restricted Windows environments can use `--store-dir .pnpm-store --config.package-import-method=copy --config.node-linker=hoisted`.
+Open http://127.0.0.1:3000/careers. Leave the two public application values blank to review the form safely with final submission disabled. For the separate local endpoint, see serverless/.dev.vars.example and run pnpm worker:dev.
 
 ```powershell
+pnpm test:application
 pnpm typecheck
-pnpm build
-pnpm start
+pnpm worker:check
+pnpm build:pages
+node scripts/verify-pages.mjs
 ```
+
+The normal server build remains available via pnpm build / pnpm start. All secrets belong only in Worker secrets or ignored serverless/.dev.vars; never use NEXT_PUBLIC_ for a secret. Tests use synthetic data and mocked providers, never actual applicants or email delivery.
 
 ## Structure
 
-- `src/config/site.ts`: confirmed business identity and pending phone/address/service area.
-- `src/config/media.ts`: every image, logo, poster, video, and caption path.
-- `src/config/services.ts`: six services with distinct descriptions and support details.
-- `src/components/`: shared responsive navigation, photos, video dialog, service cards, form UI.
-- `src/app/api/`: server-only contact and career submissions.
-- `src/lib/submissions.ts`: validation, size limits, rate limiting, upload and email orchestration.
-- `MEDIA_REPLACEMENT_GUIDE.md`: exact media substitutions.
-- `DEPLOYMENT.md`: serverless deployment and live delivery verification.
+- src/config/site.ts: company settings and supplied contact details.
+- src/config/media.ts: all logos, photographs, video, poster and caption paths.
+- src/config/application.ts: public endpoint and Turnstile site key.
+- src/components/employment-application.tsx: five-step form and inline applicant privacy notice.
+- src/lib/employment-schema.ts: shared client/server validation and consent text.
+- serverless/: email-only Cloudflare Worker, PDF generation, resume validation, and configuration.
+- tests/employment.test.ts: validation, PDF, attachment, retry, rate-limit, and failure tests.
+- MEDIA_REPLACEMENT_GUIDE.md and ASSET_CHECKLIST.md: client media instructions and remaining approvals.
+- GITHUB_PAGES.md / DEPLOYMENT.md: hosting details.
 
-## Forms and privacy
-
-Use `.env.local` for secrets, never commit it. The Contact Us page displays direct email/phone details and an address-based Google Maps embed; it has no email-sending form. Its former POST endpoint returns 410. Career applications go to the configured company inbox using Resend. Careers uploads enter a private Supabase bucket and notifications include a one-hour signed URL; resumes are never public project assets or email attachments. Upstash enforces five requests per form/IP per hour. Origin checks, honeypot, bounded body reading, Zod validation, extension/MIME/signature checks, and upload cleanup are implemented. Infrastructure failures fail closed. Provider acceptance is not proof of inbox delivery.
-
-For production, follow the trusted proxy, upload size, retention, and security notes in `DEPLOYMENT.md`. File signature checks are defense in depth and not malware scanning. Do not submit real applicant information during setup. The privacy policy is a draft and explicitly marked for review.
-
-The original requested age, driving-license and car-ownership questions were omitted as not established job requirements. Review role relevance with the client before adding them. No automatic eligibility decision is performed.
-
-## Media and content
-
-Stock photographs are visibly labeled illustrative; they do not represent actual CareLogic clients or staff. A local branded fallback prevents broken-image layouts if a CDN request fails. Only the homepage hero has priority loading. Text wordmark and video-coming-soon state remain complete without client assets. Remote images are served by the Unsplash CDN and should be replaced with approved local images before launch where possible.
-
-Contact details remain hidden until verified. The map appears only when the address is configured. No fabricated reviews or unsupported credentials are included. The discontinued service has migration redirects only. Legacy redirects explicitly use HTTP 301. Confirm additional historical URLs from an export before adding mappings.
-
-## Verification
-
-Build and type checking should pass before deployment. Inspect navigation at 390, 768 and 1440 pixels; test all service links, FAQ details, the mobile menu, the skip link, and video dialog keyboard behavior. Follow `DEPLOYMENT.md` for provider delivery tests. Live delivery cannot be certified without configured credentials and inbox verification.
-
-
-
-
+Keep .env.local, .dev.vars, resumes, applicant samples and generated PDFs out of GitHub. Local synthetic artifacts under tmp/ and output/ are ignored. The website still uses clearly labeled stock photography; its logo and organization video were supplied by the client.

@@ -3,7 +3,7 @@ const stock = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit
 export type MediaImage = { src: string; alt: string; position?: string; stock?: boolean };
 const mediaConfig = {
   logo: { src: '/images/carelogic-logo.png', alt: 'CareLogic Health Services, LLC — Compassion in Every Touch.', width: 1999, height: 502 },
-  hero: { src: stock('photo-1576765608535-5f04d1e3f289'), alt: 'Care professional offering attentive support to an older adult', position: 'center', stock: true },
+  hero: { src: '/images/carelogic-home-connection.png', alt: 'A caregiver holding an older adult’s hand during a warm conversation at home', position: '60% center', stock: false },
   about: { src: stock('photo-1584515933487-779824d29309'), alt: 'Healthcare professional listening with care', stock: true },
   services: {
     'skilled-nursing-care': { src: stock('photo-1576091160399-112ba8d25d1d'), alt: 'Healthcare professionals reviewing a care plan', stock: true },

@@ -1,5 +1,7 @@
 # Replacing CareLogic media
 
+The current homepage hero is the client-supplied `Warm Home Care Connection.png`, copied unchanged to `public/images/carelogic-home-connection.png`. It is configured in `media.hero`, with responsive cropping and descriptive alt text. Other image placements have their own configuration entries.
+
 All media paths live in `src/config/media.ts`. No page layout changes are required. Keep this file as the single source of truth; `site.ts` derives its media aliases from it.
 
 ## Images

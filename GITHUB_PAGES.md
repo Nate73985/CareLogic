@@ -17,12 +17,11 @@ The builder copies source to the ignored `.pages-build/` directory, excludes ser
 ## Static hosting differences
 
 - Contact details, phone links, Google Maps, all service pages, FAQ accordions, and the video dialog remain available.
-- The careers page links to the contact page instead of rendering a server-dependent application form. No applicant information is collected by this static site.
-- Existing backend code stays in the source repository for future serverless hosting, but no API handlers or credentials are included in the exported site.
+- The careers page renders a five-step application that posts to a separately configured Cloudflare Worker. Until its public endpoint and Turnstile site key are configured, final submission is disabled. See EMPLOYMENT_APPLICATION.md.
+- The email-only backend lives under serverless/. No API handlers or credentials are included in the static export. The legacy /api/careers endpoint is retired.
 - GitHub Pages does not run Next.js image optimization. Local images are served as static assets; remote photos retain CDN sizing.
 - Pages does not support the custom response headers or HTTP 301 rules from the server build. Legacy URLs receive static HTML navigation fallbacks with a canonical link and a visible destination link instead.
 - The normal `pnpm dev` and `pnpm build` still support the original server deployment. The Pages workflow explicitly invokes `scripts/build-pages.mjs`.
 - Do not upload `.env.local`, resumes, private data, or credentials to Pages. The workflow requires no external service secrets; it uses GitHub's scoped deployment token.
 
 No custom domain or DNS configuration is required for the github.io address.
-
