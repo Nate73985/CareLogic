@@ -2,6 +2,7 @@ import { CTA, Values } from '@/components/content';
 import { Photo } from '@/components/ui';
 import { media } from '@/config/media';
 import { mission, commitment } from '@/config/site';
+import { AccreditationFeature } from '@/components/accreditation';
 
 export const metadata = {
   title: 'About Us',
@@ -15,6 +16,8 @@ export default function About() {
       <p className="eyebrow">COMPASSION IN EVERY TOUCH</p>
       <h1>CareLogic Health Services LLC</h1>
     </section>
+
+    <AccreditationFeature/>
 
     <section className="section split">
       <Photo asset={media.about}/>

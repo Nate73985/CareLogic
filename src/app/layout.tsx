@@ -4,6 +4,7 @@ import { Footer } from '@/components/content';
 import { site } from '@/config/site';
 import './globals.css';
 import './application.css';
+import './accreditation.css';
 import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/500.css';
 import '@fontsource/manrope/600.css';

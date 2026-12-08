@@ -1,5 +1,7 @@
 # Replacing CareLogic media
 
+ACHC's white-background Accredited logo and Gold Seal are configured in `media.accreditation`. Keep the supplied artwork intact and retain the intrinsic dimensions; see `ACCREDITATION_BRANDING.md` for source files, spacing, responsive sizes, and usage references.
+
 The current homepage hero is the client-supplied `Warm Home Care Connection.png`, copied unchanged to `public/images/carelogic-home-connection.png`. It is configured in `media.hero`, with responsive cropping and descriptive alt text. Other image placements have their own configuration entries.
 
 All media paths live in `src/config/media.ts`. No page layout changes are required. Keep this file as the single source of truth; `site.ts` derives its media aliases from it.

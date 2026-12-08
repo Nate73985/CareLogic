@@ -3,6 +3,10 @@ const stock = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit
 export type MediaImage = { src: string; alt: string; position?: string; stock?: boolean };
 const mediaConfig = {
   logo: { src: '/images/carelogic-logo.png', alt: 'CareLogic Health Services, LLC — Compassion in Every Touch.', width: 1999, height: 502 },
+  accreditation: {
+    whiteLogo: { src: '/images/achc-accredited-white.png', alt: 'ACHC Accredited — Accreditation Commission for Health Care', width: 300, height: 301 },
+    goldSeal: { src: '/images/achc-gold-seal.png', alt: 'ACHC Gold Seal of Accreditation', width: 900, height: 900 },
+  },
   hero: { src: '/images/carelogic-home-connection.png', alt: 'A caregiver holding an older adult’s hand during a warm conversation at home', position: '60% center', stock: false },
   about: { src: stock('photo-1584515933487-779824d29309'), alt: 'Healthcare professional listening with care', stock: true },
   services: {
@@ -15,7 +19,7 @@ const mediaConfig = {
   },
   video: { src: '/videos/carelogic-introduction.mp4', poster: { src: '/images/video-poster.jpg', alt: 'Preview frame from the CareLogic organization introduction video', stock: false }, captions: '', captionLanguage: 'en' },
   fallback: { src: '/images/media-fallback.svg', alt: 'CareLogic — compassionate care at home' },
-} satisfies { logo: {src: string; alt: string; width: number; height: number}; hero: MediaImage; about: MediaImage; services: Record<string, MediaImage>; video: {src: string; poster: MediaImage; captions: string; captionLanguage: string}; fallback: MediaImage };
+} satisfies { logo: {src: string; alt: string; width: number; height: number}; accreditation: Record<'whiteLogo'|'goldSeal',MediaImage & {width:number; height:number}>; hero: MediaImage; about: MediaImage; services: Record<string, MediaImage>; video: {src: string; poster: MediaImage; captions: string; captionLanguage: string}; fallback: MediaImage };
 // Next Link handles basePath automatically; public media paths need this prefix.
 function withBasePath<T>(value:T):T {
   if(typeof value==='string') return (value.startsWith('/') ? `${process.env.NEXT_PUBLIC_BASE_PATH || ''}${value}` : value) as T;

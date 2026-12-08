@@ -1,0 +1,19 @@
+/* Brand artwork is displayed complete: no filters, clipping, recoloring, animation,
+   decorative overlays or changes to the artwork's intrinsic proportions. */
+.brand-lockup{display:flex;align-items:center;gap:32px;flex-shrink:0}
+.achc-mark{display:inline-flex;align-items:center;justify-content:center;background:#fff;flex-shrink:0;line-height:0}
+.achc-mark img{display:block;width:120px;height:auto;max-width:none;object-fit:contain}
+.achc-mark.achc-seal img{width:180px}
+.achc-mark.achc-compact img{width:80px}
+.nav-wrap .brand-lockup{margin-right:auto}
+.header .brand-lockup{padding-block:2px}
+.accreditation-feature{display:grid;grid-template-columns:1.1fr 1fr;gap:65px;align-items:center;padding-top:60px;padding-bottom:60px}
+.accreditation-copy p:not(.eyebrow){font-size:15px;max-width:560px}
+.accreditation-art{display:flex;align-items:center;justify-content:center;gap:36px;background:#fff;border:1px solid var(--line);padding:38px;border-radius:14px;min-height:300px}
+.accreditation-art .achc-mark{padding:0}
+footer .brand-lockup{flex-wrap:wrap;gap:30px}
+@media(max-width:1100px){.header .brand-lockup{margin-right:auto}.accreditation-feature{gap:35px}.accreditation-art{padding:30px;gap:28px}}
+@media(max-width:900px){.accreditation-feature{grid-template-columns:1fr}.accreditation-copy p:not(.eyebrow){max-width:680px}.accreditation-art{justify-content:flex-start;padding:35px 40px;gap:45px}}
+@media(max-width:760px){.header .nav-wrap{gap:12px;padding:14px 16px}.header .brand-lockup{gap:20px}.header .brand-lockup>.logo img{width:170px}.header .menu-toggle{width:40px;padding:7px;flex-shrink:0}.accreditation-feature{padding-top:45px;padding-bottom:45px;gap:24px}.accreditation-art{justify-content:center;gap:30px;padding:32px 20px;min-height:250px}.accreditation-art .achc-seal img{width:160px}.accreditation-art .achc-white img{width:100px}footer .brand-lockup{gap:28px}}
+@media(max-width:380px){.accreditation-art{flex-direction:column;gap:36px;padding:35px 25px}}
+@media(max-width:359px){.header .nav-wrap{display:grid;grid-template-columns:1fr auto;gap:8px}.header .brand-lockup{grid-column:1/-1;justify-content:space-between;gap:25px}.header .menu-toggle{grid-column:2;justify-self:end}.header .nav.open{top:100%}}
