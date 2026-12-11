@@ -8,7 +8,7 @@ import { generateApplicationPdf } from '../serverless/pdf';
 import { validateResume } from '../serverless/resume';
 import { handleApplication, type Env } from '../serverless/worker';
 const font=readFileSync('serverless/assets/NotoSans-Regular.ttf');
-const ORIGIN='https://nate73985.github.io';
+const ORIGIN='https://carelogichealth.com';
 export function fixture():EmploymentApplication{
  const d=emptyApplication();d.personal={fullName:'Alex Example',email:'alex@example.net',phone:'617-555-0101',address:'100 Example Street, Braintree, MA 02184',position:'Home Health Aide',employmentType:'Part-time',startDate:'2027-01-02'};
  d.qualifications={education:'Example College - Certificate in Health Support, 2025',licenses:'CPR certification - Example training center',skills:'Care coordination and communication',equipment:'Mobility support equipment'};
@@ -24,7 +24,7 @@ function provider(mode:'ok'|'owner-fail'|'ack-fail'|'challenge-fail'|'challenge-
  const mails:{body:Mail;key:string}[]=[];let challenges=0;
  const fetcher:typeof fetch=async(input,init)=>{
   const url=String(input);
-  if(url.includes('siteverify')){challenges++;if(mode==='challenge-network')throw Error('synthetic network failure');return Response.json({success:mode!=='challenge-fail',hostname:'nate73985.github.io',action:'employment'});}
+  if(url.includes('siteverify')){challenges++;if(mode==='challenge-network')throw Error('synthetic network failure');return Response.json({success:mode!=='challenge-fail',hostname:'carelogichealth.com',action:'employment'});}
   assert.equal(url,'https://api.resend.com/emails');const payload=JSON.parse(String(init?.body));mails.push({body:payload,key:new Headers(init?.headers).get('Idempotency-Key')||''});
   if(mode==='owner-network')throw Error('synthetic network failure');
   if(mode==='owner-fail'||mode==='ack-fail'&&payload.to[0]!=='info@carelogichealth.com')return Response.json({error:'synthetic refusal'},{status:400});

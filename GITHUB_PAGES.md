@@ -1,27 +1,39 @@
-# GitHub Pages deployment
+# GitHub Pages deployment and custom domain migration
 
-The repository includes `.github/workflows/pages.yml`. Once Pages is enabled with GitHub Actions as the source, every push to `main` builds and deploys the website at:
+Production target: https://carelogichealth.com/ (domain root).
+The migration changes must be approved before pushing to main or deploying. DNS is managed separately; no DNS records were changed as part of this update.
 
-https://nate73985.github.io/CareLogic/
-
-The owner approved making the repository public for free GitHub Pages hosting. Pages is configured to deploy from GitHub Actions.
-
-## Build locally
+## Build and verify locally
 
 ```powershell
 node scripts/build-pages.mjs
+node scripts/verify-pages.mjs
+pnpm typecheck
+pnpm test:application
 ```
 
-The builder copies source to the ignored `.pages-build/` directory, excludes server endpoints, and exports the final static site to ignored `out/`. It does not change the server application's source or read `.env.local` into the static build. Build configuration sets the `/CareLogic` base path and GitHub Pages canonical URL. Public media paths receive the same base path automatically from the central media configuration.
+The builder stages source in ignored `.pages-build/`, excludes server endpoints, and exports to ignored `out/`. It explicitly sets an empty `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL=https://carelogichealth.com`. Next.js uses an empty `basePath`; no asset prefix is needed. CSS, JavaScript, fonts, media and navigation resolve from `/`. Local development remains unchanged.
 
-## Static hosting differences
+`public/CNAME` contains only `carelogichealth.com`. The builder also writes `out/CNAME` after export, ensuring every published artifact includes it. `.nojekyll` is included. Legacy URLs use root-relative static redirects and custom-domain canonical URLs. Sitemap, robots and structured data use the custom domain.
 
-- Contact details, phone links, Google Maps, all service pages, FAQ accordions, and the video dialog remain available.
-- The careers page renders a five-step application that posts to a separately configured Cloudflare Worker. Until its public endpoint and Turnstile site key are configured, final submission is disabled. See EMPLOYMENT_APPLICATION.md.
-- The email-only backend lives under serverless/. No API handlers or credentials are included in the static export. The legacy /api/careers endpoint is retired.
-- GitHub Pages does not run Next.js image optimization. Local images are served as static assets; remote photos retain CDN sizing.
-- Pages does not support the custom response headers or HTTP 301 rules from the server build. Legacy URLs receive static HTML navigation fallbacks with a canonical link and a visible destination link instead.
-- The normal `pnpm dev` and `pnpm build` still support the original server deployment. The Pages workflow explicitly invokes `scripts/build-pages.mjs`.
-- Do not upload `.env.local`, resumes, private data, or credentials to Pages. The workflow requires no external service secrets; it uses GitHub's scoped deployment token.
+The verifier checks all service pages, internal links and static assets, generated CSS font/image references, legacy redirects, the careers form, sitemap/robots, CNAME, API exclusion, and stale `/CareLogic` paths across generated HTML, CSS and JavaScript.
 
-No custom domain or DNS configuration is required for the github.io address.
+## Existing workflow and approval
+
+`.github/workflows/pages.yml` remains the GitHub Actions build/upload/deploy workflow. It runs the builder and verifier, uploads `out/`, then deploys with `actions/deploy-pages`. Every push to main automatically deploys: **do not push this migration to main until the owner approves deployment**.
+
+After approval:
+
+1. Review and push the changes, then confirm the Pages workflow succeeds.
+2. In repository Settings → Pages, retain GitHub Actions as the source and set Custom domain to `carelogichealth.com`. A CNAME file in an Actions artifact records the intended domain but does not replace this repository setting.
+3. Have the domain administrator confirm DNS separately. Do not change records without approval. Enable Enforce HTTPS once GitHub offers a valid certificate.
+4. Verify https://carelogichealth.com/ and direct visits to `/about/`, `/services/`, each service detail, `/careers/`, `/contact/`, and `/privacy-policy/`. Test refresh, mobile navigation, images, video playback, Google Maps, phone/email links and legacy redirects.
+5. Check browser Network for missing CSS/JS/fonts/images and Console for errors. GitHub's project URL may redirect to the custom domain once configured; the root-domain build is intentionally no longer a `/CareLogic/` build.
+
+## Forms and static hosting
+
+GitHub Pages cannot execute backend code. Contact details and Maps remain static. Careers retains its separate email-only endpoint and POST behavior; final submission remains disabled until the endpoint and Turnstile site key are configured. No live email delivery is claimed.
+
+Before enabling applications on the new domain, add `carelogichealth.com` to the Turnstile widget's allowed hostnames and deploy the separately approved Worker configuration. Its exact CORS origins include `https://carelogichealth.com` plus the original `https://nate73985.github.io` for transition. These origins have no path or trailing slash. Review any Cloudflare dashboard overrides. Keep `NEXT_PUBLIC_APPLICATION_ENDPOINT` as the absolute HTTPS Worker endpoint, not a relative `/api/` path. Do not add credentials to client code. See EMPLOYMENT_APPLICATION.md for email setup and real inbox tests.
+
+Pages does not execute Next.js response headers or server redirects. Static legacy redirect pages remain included; images are unoptimized static files or external CDN photos. Private environment files, credentials, resumes and applicant data must never be included in the uploaded artifact.

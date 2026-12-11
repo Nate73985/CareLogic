@@ -4,7 +4,7 @@
 
 ## Architecture and source application
 
-The existing website is Next.js 16 / React / TypeScript. The public site is a static export on GitHub Pages at https://nate73985.github.io/CareLogic/. GitHub Pages cannot execute the application backend.
+The existing website is Next.js 16 / React / TypeScript. The site is a static export on GitHub Pages, with the production build targeting https://carelogichealth.com/ (migration requires approval; see GITHUB_PAGES.md). GitHub Pages cannot execute the application backend.
 
 The five-step client form lives in `src/components/employment-application.tsx`. A separate Cloudflare Worker at `serverless/index.ts` exposes `POST /apply`. Cloudflare and Resend are infrastructure providers; owners receive applications in their existing inbox and do not need a recruitment dashboard, applicant database, or file-storage account.
 
@@ -55,7 +55,7 @@ Set non-secret values in Wrangler:
 
 | Variable | Purpose |
 |---|---|
-| `ALLOWED_ORIGINS` | Exact comma-separated frontend origins, initially `https://nate73985.github.io`. An origin has no `/CareLogic` path. Add `https://carelogichealth.com` only when that frontend is deployed and approved. |
+| `ALLOWED_ORIGINS` | Exact comma-separated frontend origins: `https://carelogichealth.com,https://nate73985.github.io` for the domain migration. Origins have no path or trailing slash. Deploy the Worker configuration only after approval and add the custom hostname to the Turnstile widget before enabling submissions. |
 | `MAIL_FROM` | Verified authenticated sender, e.g. `CareLogic Careers <careers@carelogichealth.com>` |
 | `MAX_EMAIL_BYTES` | Conservative combined encoded email budget; default `5242880` |
 

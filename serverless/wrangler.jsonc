@@ -8,7 +8,7 @@
   "limits": { "cpu_ms": 10000 },
   "rules": [{ "type": "Data", "globs": ["**/*.ttf"], "fallthrough": true }],
   "vars": {
-    "ALLOWED_ORIGINS": "https://nate73985.github.io",
+    "ALLOWED_ORIGINS": "https://carelogichealth.com,https://nate73985.github.io",
     "MAIL_FROM": "CareLogic Careers <careers@carelogichealth.com>",
     "MAX_EMAIL_BYTES": "5242880"
   },

@@ -1,6 +1,6 @@
 # CareLogic Health
 
-Next.js 16, React, TypeScript and Tailwind website. Current public hosting is GitHub Pages: https://nate73985.github.io/CareLogic/.
+Next.js 16, React, TypeScript and Tailwind website. Hosting is GitHub Pages. The production build targets https://carelogichealth.com/ at the domain root; see GITHUB_PAGES.md for the approval-gated migration from the original GitHub project URL.
 
 ## Employment application update
 

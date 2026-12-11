@@ -4,7 +4,7 @@ const applicationOrigin=process.env.NEXT_PUBLIC_APPLICATION_ENDPOINT?new URL(pro
 // Next development refresh uses eval; production keeps this source disallowed.
 const developmentScript=process.env.NODE_ENV==='development'?"'unsafe-eval'":'';
 const config: NextConfig = {
-  ...(pages ? { output: 'export' as const, basePath: '/CareLogic', trailingSlash: true, images: { unoptimized: true } } : {}),
+  ...(pages ? { output: 'export' as const, basePath: '', trailingSlash: true, images: { unoptimized: true } } : {}),
   poweredByHeader: false,
   async redirects() { if(pages) return []; return [
     { source:'/transportation', destination:'/services', statusCode:301 },
