@@ -19,7 +19,7 @@ const config: NextConfig = {
     {key:'X-Frame-Options',value:'DENY'},
     {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
     {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
-    {key:'Content-Security-Policy',value:`default-src 'self'; img-src 'self' https://images.unsplash.com data:; script-src 'self' 'unsafe-inline' ${developmentScript} https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; connect-src 'self' https://challenges.cloudflare.com ${applicationOrigin}; frame-src https://maps.google.com https://www.google.com https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`},
+    {key:'Content-Security-Policy',value:`default-src 'self'; img-src 'self' https://images.unsplash.com data:; script-src 'self' 'unsafe-inline' ${developmentScript}; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; connect-src 'self' ${applicationOrigin}; frame-src https://maps.google.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`},
   ]}]; },
 };
 if(pages){delete config.redirects;delete config.headers;}

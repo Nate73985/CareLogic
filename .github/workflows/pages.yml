@@ -27,7 +27,7 @@ jobs:
       - run: node scripts/build-pages.mjs
         env:
           NEXT_PUBLIC_APPLICATION_ENDPOINT: ${{ vars.NEXT_PUBLIC_APPLICATION_ENDPOINT }}
-          NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_APPLICATION_ENABLED: ${{ vars.NEXT_PUBLIC_APPLICATION_ENABLED }}
       - run: node scripts/verify-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

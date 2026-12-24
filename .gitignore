@@ -12,3 +12,8 @@ serverless/.dev.vars
 serverless/.wrangler/
 tmp/
 output/
+
+backend-php/vendor/
+backend-php/config.php
+backend-php/runtime/
+.connected-preview-build/
