@@ -1,0 +1,10 @@
+Options -Indexes
+DirectoryIndex index.php
+LimitRequestBody 3145728
+<FilesMatch "^(\.|.*\.(ini|log|json|lock|zip|bak|env|phar))">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Cache-Control "no-store"
+</IfModule>

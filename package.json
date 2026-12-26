@@ -7,10 +7,9 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit --incremental false",
-    "test:application": "tsx --test tests/employment.test.ts",
+    "test:application": "tsx --test tests/application-php.test.ts",
     "build:pages": "node scripts/build-pages.mjs",
-    "worker:dev": "wrangler dev --config serverless/wrangler.jsonc",
-    "worker:check": "wrangler deploy --dry-run --config serverless/wrangler.jsonc --outdir tmp/worker-build"
+    "test:application:legacy": "tsx --test tests/employment.test.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -32,7 +31,6 @@
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.0",
-    "wrangler": "^4.168.0"
+    "typescript": "^5.9.0"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "name": "carelogic/employment-backend",
+  "description": "Private, email-only CareLogic employment application processor",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-openssl": "*",
+    "ext-curl": "*",
+    "ext-mbstring": "*",
+    "ext-fileinfo": "*",
+    "ext-dom": "*",
+    "ext-zip": "*",
+    "ext-gd": "*",
+    "phpmailer/phpmailer": "^7.0",
+    "dompdf/dompdf": "^3.1",
+    "smalot/pdfparser": "^2.12"
+  },
+  "autoload": {"psr-4": {"CareLogic\\": "src/"}},
+  "config": {"sort-packages": true, "allow-plugins": {}, "platform": {"php": "8.3.0"}}
+}

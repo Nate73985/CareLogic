@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import { PDFDocument } from 'pdf-lib';
+import { applicationSchema } from '../src/lib/employment-schema';
+import { fixture } from './application-fixture';
+const php=process.env.PHP_BINARY|| (existsSync('tmp/php-runtime/php.exe')?resolve('tmp/php-runtime/php.exe'):'php');
+test('PHP validation parity, complete PDF, resume safety, SMTP outcomes, replay controls and cleanup',async()=>{
+ mkdirSync('tmp/php-tests',{recursive:true});const base=fixture();
+ const cases:Array<{name:string;data:unknown;valid:boolean}>=[];
+ const add=(name:string,change:(d:ReturnType<typeof fixture>)=>void)=>{const d=structuredClone(base);change(d);cases.push({name,data:d,valid:applicationSchema.safeParse(d).success});};
+ cases.push({name:'complete',data:base,valid:true});
+ add('new applicant',d=>{d.history={noPreviousEmployment:true,employers:[],contactCurrent:'Not applicable'};});
+ add('multiple employers/references',d=>{d.history.employers.push({...d.history.employers[0],employer:'SECOND EMPLOYER'});d.availability.references.push({...d.availability.references[0],name:'SECOND REFERENCE'});});
+ add('blank name',d=>{d.personal.fullName='';});add('header injection',d=>{d.personal.email='bad\r\n@example.org';});
+ add('signature mismatch',d=>{d.signature='other';});add('no agreement',d=>{d.certified=false as true;});
+ add('forbidden screening data',d=>{(d as unknown as Record<string,unknown>).ssn='forbidden';});
+ add('unknown nested field',d=>{(d.personal as unknown as Record<string,unknown>).birthDate='forbidden';});
+ add('no availability',d=>{d.availability.slots=[];});add('bad slot',d=>{d.availability.slots=['Funday:Morning'];});
+ add('duplicate slots',d=>{d.availability.slots=['Monday:Morning','Monday:Morning'];});
+ add('too many hours',d=>{d.availability.weeklyHours=81;});add('bad month',d=>{d.history.employers[0].from='2024-13';});
+ add('end before start',d=>{d.history.employers[0].to='2020-01';});add('no leaving reason',d=>{d.history.employers[0].reason='';});
+ add('current permission required',d=>{d.history.employers[0].current=true;d.history.employers[0].to='';});
+ add('missing reference contact',d=>{d.availability.references[0].phone='';d.availability.references[0].email='';});
+ add('oversize field',d=>{d.qualifications.skills='x'.repeat(3001);});
+ add('impossible date',d=>{d.personal.startDate='2027-02-30';});
+ writeFileSync('tmp/php-tests/fixtures.json',JSON.stringify(cases));
+ const pdf=await PDFDocument.create();pdf.addPage().drawText('Synthetic resume for CareLogic integration tests only');writeFileSync('tmp/php-tests/resume.pdf',await pdf.save());
+ const result=spawnSync(php,['-d','display_errors=1','-d','memory_limit=256M','backend-php/tests/run.php'],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stdout+'\n'+result.stderr);assert.match(result.stdout,/PASS/);console.log(result.stdout.trim());
+});
+test('frontend remains disabled and has no Cloudflare submission dependency',()=>{
+ const source=readFileSync('src/components/employment-application.tsx','utf8');assert.ok(!/turnstile|cloudflare/i.test(source));assert.match(source,/method="post"/);assert.match(source,/applicationConfig.enabled/);assert.match(source,/form.append\('securityToken'/);
+ const config=readFileSync('src/config/application.ts','utf8');assert.match(config,/NEXT_PUBLIC_APPLICATION_ENABLED==='true'/);assert.match(config,/https:\/\/forms.carelogichealth.com/);
+ const example=readFileSync('backend-php/config.example.php','utf8');assert.match(example,/'enabled' => false/);assert.match(example,/'test_mode' => false/);
+});

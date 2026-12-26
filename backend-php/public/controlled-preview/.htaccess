@@ -1,0 +1,6 @@
+Options -Indexes
+LimitRequestBody 3145728
+RewriteEngine On
+RewriteBase /controlled-preview/
+RewriteRule ^(?:router|session|submit|logout)\.php$ - [L]
+RewriteRule ^ router.php [L]

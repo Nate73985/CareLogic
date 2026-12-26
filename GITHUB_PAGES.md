@@ -32,8 +32,8 @@ After approval:
 
 ## Forms and static hosting
 
-GitHub Pages cannot execute backend code. Contact details and Maps remain static. Careers retains its separate email-only endpoint and POST behavior; final submission remains disabled until the endpoint and Turnstile site key are configured. No live email delivery is claimed.
+GitHub Pages cannot execute backend code. Contact details and Maps remain static. Careers retains its separate email-only endpoint and POST behavior; the frontend enable flag is true for the owner-approved controlled production test. Hosted backend delivery was confirmed by the owner; the direct browser test and unrestricted public release remain gated by verification and approval.
 
-Before enabling applications on the new domain, add `carelogichealth.com` to the Turnstile widget's allowed hostnames and deploy the separately approved Worker configuration. Its exact CORS origins include `https://carelogichealth.com` plus the original `https://nate73985.github.io` for transition. These origins have no path or trailing slash. Review any Cloudflare dashboard overrides. Keep `NEXT_PUBLIC_APPLICATION_ENDPOINT` as the absolute HTTPS Worker endpoint, not a relative `/api/` path. Do not add credentials to client code. See EMPLOYMENT_APPLICATION.md for email setup and real inbox tests.
+The separate backend now uses PHP 8.3 on Namecheap and authenticated Network Solutions SMTP. NEXT_PUBLIC_APPLICATION_ENABLED=true was approved for controlled production testing after the owner confirmed backend SMTP/inbox/attachment tests. Retain the temporary backend IP restrictions until explicit final public-release approval. Set NEXT_PUBLIC_APPLICATION_ENDPOINT=https://forms.carelogichealth.com/. See NAMECHEAP_INSTALLATION.md and PHP_MIGRATION_CHECKLIST.md. No Turnstile key is used; PHP provides signed tokens, honeypot and rate limiting.
 
 Pages does not execute Next.js response headers or server redirects. Static legacy redirect pages remain included; images are unoptimized static files or external CDN photos. Private environment files, credentials, resumes and applicant data must never be included in the uploaded artifact.
